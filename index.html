@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus AI — Next-Gen Authentication & Coding Workspace</title>
+  <meta name="description" content="Ultra-modern light SaaS authentication experience and Monaco coding workspace powered by 3D Three.js background graphics" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Three.js 3D Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 3D Three.js Canvas Container -->
+  <div id="three-canvas-container"></div>
+
+  <!-- ========================================================= -->
+  <!-- 1. ORIGINAL PRISTINE AUTH PAGE (100% UNTOUCHED RESTORED)  -->
+  <!-- ========================================================= -->
+  <div class="auth-wrapper" id="authPage">
+    <!-- Top Navigation Header -->
+    <header class="auth-header">
+      <div class="brand-logo">
+        <div class="brand-spark-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="url(#spark_grad)"/>
+            <defs>
+              <linearGradient id="spark_grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563EB"/>
+                <stop offset="1" stop-color="#7C3AED"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="brand-name">Nexus AI</span>
+      </div>
+
+      <!-- Quick Test Bypass Badge -->
+      <button class="guest-bypass-btn" id="guestBypassBtn" onclick="navigateToWorkspace()">
+        <span>Continue as Guest</span>
+        <i data-lucide="arrow-right"></i>
+      </button>
+    </header>
+
+    <!-- Main Auth Card Container (Borderless, Frameless, Pure Light SaaS) -->
+    <main class="auth-card">
+      <div class="auth-card-inner">
+        <!-- Title & Subtitle -->
+        <div class="auth-title-group">
+          <h1 id="authMainTitle" class="auth-headline">Welcome back</h1>
+          <p id="authSubTitle" class="auth-subline">Enter your credentials to access your AI workspace</p>
+        </div>
+
+        <!-- Mode Switcher Tabs (Sign In / Sign Up) -->
+        <div class="auth-mode-toggle">
+          <button class="toggle-btn active" id="tabSignInBtn" onclick="switchAuthMode('signin')">Sign in</button>
+          <button class="toggle-btn" id="tabSignUpBtn" onclick="switchAuthMode('signup')">Sign up</button>
+          <div class="toggle-glider" id="toggleGlider"></div>
+        </div>
+
+        <!-- Social Logins (Google & GitHub with White Plates) -->
+        <div class="social-login-group">
+          <!-- Google Sign In -->
+          <button class="social-plate-btn google-btn" id="googleSignInBtn" onclick="navigateToWorkspace()">
+            <svg class="social-logo" width="18" height="18" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <!-- GitHub Sign In -->
+          <button class="social-plate-btn github-btn" id="githubSignInBtn" onclick="navigateToWorkspace()">
+            <svg class="social-logo" width="18" height="18" viewBox="0 0 24 24" fill="#09090B">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>Continue with GitHub</span>
+          </button>
+        </div>
+
+        <div class="divider">
+          <span>or fill details</span>
+        </div>
+
+        <!-- Dynamic Form Fields -->
+        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+          <!-- Full Name (Sign Up Mode Only) -->
+          <div class="input-group signup-only" id="groupFullName">
+            <label for="inputFullName" class="input-label">Full Name</label>
+            <div class="input-field-wrapper">
+              <i data-lucide="user" class="input-icon"></i>
+              <input type="text" id="inputFullName" class="input-control" placeholder="e.g. Alex Rivera" />
+            </div>
+          </div>
+
+          <!-- Email Address -->
+          <div class="input-group">
+            <label for="inputEmail" class="input-label">Email address</label>
+            <div class="input-field-wrapper">
+              <i data-lucide="mail" class="input-icon"></i>
+              <input type="email" id="inputEmail" class="input-control" placeholder="name@company.com" required />
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="input-group">
+            <label for="inputPassword" class="input-label">Password</label>
+            <div class="input-field-wrapper">
+              <i data-lucide="lock" class="input-icon"></i>
+              <input type="password" id="inputPassword" class="input-control" placeholder="••••••••••••" required />
+              <button type="button" class="btn-toggle-pw" onclick="togglePasswordVisibility()">
+                <i data-lucide="eye" id="pwEyeIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Forgot Password Link (Sign In Mode Only) -->
+          <div class="forgot-pw-wrapper" id="forgotPwWrapper">
+            <a href="#" class="forgot-pw-link" onclick="openForgotPasswordModal(event)">Forgot password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="auth-submit-btn" id="authSubmitBtn">
+            <span id="submitBtnText">Sign in to Nexus</span>
+            <i data-lucide="sparkles" class="btn-sparkle"></i>
+          </button>
+        </form>
+
+        <!-- Toast Notification -->
+        <div id="toastNotification" class="toast-notification"></div>
+      </div>
+    </main>
+
+    <!-- Footer Meta -->
+    <footer class="auth-footer">
+      <p>© 2026 Nexus AI Inc. • Privacy & Terms • Enterprise Grade Security</p>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. MONACO SLEEK CODING WORKSPACE PAGE (MAIN WORKSPACE)    -->
+  <!-- ========================================================= -->
+  <div id="mainApp" class="app-layout" style="display:none;">
+    
+    <!-- LEFT SIDEBAR (Collapsible & Draggable) -->
+    <aside class="sidebar-plate left-sidebar" id="leftSidebar">
+      <!-- Sidebar Header & Logo -->
+      <div class="sidebar-header">
+        <div class="manual-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#09090B"/>
+          </svg>
+          <span class="logo-title">NEXUS<span class="logo-light">STUDIO</span></span>
+        </div>
+        <button class="icon-toggle-btn" onclick="toggleLeftSidebar()" title="Collapse Sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <!-- Expandable Sections (Workspace, Tools, Settings) -->
+      <div class="sidebar-sections">
+        <!-- 1. WORKSPACE SECTION -->
+        <div class="expandable-section open">
+          <button class="section-trigger" onclick="toggleSection('secWorkspace')">
+            <i data-lucide="chevron-down" class="sec-arrow"></i>
+            <span class="sec-label">WORKSPACE</span>
+            <span class="sec-count">4</span>
+          </button>
+          <div class="section-content" id="secWorkspace">
+            <div class="tree-item active">
+              <i data-lucide="file-code-2"></i>
+              <span>ScreenRecorderService.kt</span>
+            </div>
+            <div class="tree-item">
+              <i data-lucide="file-code"></i>
+              <span>EglEncoderPipeline.kt</span>
+            </div>
+            <div class="tree-item">
+              <i data-lucide="file-text"></i>
+              <span>gateway-engine.ts</span>
+            </div>
+            <div class="tree-item">
+              <i data-lucide="file"></i>
+              <span>tsconfig.json</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. TOOLS SECTION -->
+        <div class="expandable-section open">
+          <button class="section-trigger" onclick="toggleSection('secTools')">
+            <i data-lucide="chevron-down" class="sec-arrow"></i>
+            <span class="sec-label">TOOLS & AUDITS</span>
+          </button>
+          <div class="section-content" id="secTools">
+            <div class="action-item">
+              <i data-lucide="shield-check"></i>
+              <span>Bugbot Static Audit</span>
+            </div>
+            <div class="action-item">
+              <i data-lucide="boxes"></i>
+              <span>Composer Multi-File</span>
+            </div>
+            <div class="action-item">
+              <i data-lucide="search"></i>
+              <span>@codebase Indexing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. SETTINGS SECTION -->
+        <div class="expandable-section open">
+          <button class="section-trigger" onclick="toggleSection('secSettings')">
+            <i data-lucide="chevron-down" class="sec-arrow"></i>
+            <span class="sec-label">SYSTEM CONFIG</span>
+          </button>
+          <div class="section-content" id="secSettings">
+            <div class="action-item">
+              <i data-lucide="key-round"></i>
+              <span>API Provider Vault</span>
+            </div>
+            <div class="action-item">
+              <i data-lucide="sliders"></i>
+              <span>Environment Vars</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Left Sidebar Footer: Google Sign-In User Profile -->
+      <div class="sidebar-user-footer">
+        <div class="google-user-avatar">LL</div>
+        <div class="google-user-meta">
+          <span class="g-user-name">Leon Leon</span>
+          <span class="g-user-email">leonpresistforever@gmail.com</span>
+        </div>
+        <i data-lucide="more-vertical" class="user-more-icon" onclick="navigateToAuth()"></i>
+      </div>
+    </aside>
+
+    <!-- LEFT RESIZE HANDLE -->
+    <div class="resize-handle" id="leftResizeHandle"></div>
+
+    <!-- MIDDLE PLATE (Main Coding & Agent Workspace) -->
+    <main class="middle-plate">
+      <!-- Top Workspace Bar -->
+      <header class="workspace-top-bar">
+        <div class="editor-tabs-bar">
+          <button class="sidebar-expand-btn" id="leftExpandBtn" onclick="toggleLeftSidebar()" style="display:none;">
+            <i data-lucide="panel-left-open"></i>
+          </button>
+          <div class="tab-item active">
+            <i data-lucide="file-code-2"></i>
+            <span>ScreenRecorderService.kt</span>
+            <i data-lucide="x" class="tab-close-icon"></i>
+          </div>
+          <div class="tab-item">
+            <i data-lucide="file-code"></i>
+            <span>gateway-engine.ts</span>
+            <i data-lucide="x" class="tab-close-icon"></i>
+          </div>
+        </div>
+
+        <div class="top-bar-controls">
+          <button class="guest-bypass-btn" onclick="navigateToAuth()">
+            <i data-lucide="log-out"></i>
+            <span>Back to Auth</span>
+          </button>
+          <span class="mono-badge">Main Branch</span>
+          <button class="sidebar-expand-btn" id="rightExpandBtn" onclick="toggleRightSidebar()">
+            <i data-lucide="sliders-horizontal"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Middle Content Area (Code Editor + Agent Response Stream) -->
+      <div class="workspace-scroll-area">
+        <!-- Code & Agent Stream View -->
+        <div class="code-stream-container">
+          <!-- Code Block Section -->
+          <div class="code-editor-block">
+            <div class="code-editor-header">
+              <span class="file-path">app/src/main/java/com/example/core/ScreenRecorderService.kt</span>
+              <span class="code-lang">Kotlin</span>
+            </div>
+            <div class="code-viewport">
+              <div class="monaco-lines">
+                1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15
+              </div>
+              <pre class="monaco-code"><code><span class="c-kw">private fun</span> <span class="c-fn">cleanupAndStopService</span>() {
+    isCurrentlyRecording = <span class="c-num">false</span>
+    <span class="c-kw">try</span> {
+        <span class="c-kw">if</span> (wakeLock?.isHeld == <span class="c-num">true</span>) { wakeLock?.release() }
+    } <span class="c-kw">catch</span> (e: Exception) { Log.w(TAG, e.message) }
+
+    stopForeground(<span class="c-num">true</span>)
+    stopSelf()
+    <span class="c-comment">// Post notification directly to avoid ForegroundServiceStartNotAllowedException</span>
+    showControlCenter(applicationContext, currentConfig)
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- Agent Response Stream Message -->
+          <div class="agent-chat-message">
+            <div class="agent-avatar-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#09090B"/>
+              </svg>
+            </div>
+            <div class="agent-message-content">
+              <div class="agent-message-header">
+                <span class="agent-name">Nexus AI Agent</span>
+                <span class="agent-time">Just now</span>
+              </div>
+              <p class="agent-text">
+                Analyzed <code>ScreenRecorderService.kt</code>. Swapped teardown order to release <code>virtualDisplay</code> before <code>eglPipeline</code>, preventing native GPU driver surface crashes on Android 12+.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLEEK WHITE CHATBOX (At Bottom of Middle Plate) -->
+      <div class="sleek-chatbox-container">
+        <div class="sleek-chatbox-inner">
+          <!-- Left Plus Button -->
+          <button class="chatbox-icon-btn" title="Add File / Context">
+            <i data-lucide="plus"></i>
+          </button>
+
+          <!-- Input Textarea -->
+          <textarea id="chatInputText" class="chatbox-input" rows="1" placeholder="Ask Nexus AI to generate code, refactor, or run @codebase audit..."></textarea>
+
+          <!-- Right Action Controls (Wand + 3D Send Accent Button) -->
+          <div class="chatbox-actions-right">
+            <!-- Wand Button -->
+            <button class="chatbox-wand-btn" id="wandPromptBtn" title="Enhance Prompt">
+              <i data-lucide="wand-2"></i>
+            </button>
+
+            <!-- 3D Send Accent Button -->
+            <button class="chatbox-send-btn" id="sendPromptBtn" title="Send Message">
+              <span class="send-text">Send</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT RESIZE HANDLE -->
+    <div class="resize-handle" id="rightResizeHandle"></div>
+
+    <!-- RIGHT SIDEBAR (Model Controls & System Instructions) -->
+    <aside class="sidebar-plate right-sidebar" id="rightSidebar">
+      <!-- Right Sidebar Header -->
+      <div class="sidebar-header">
+        <span class="panel-header-title">MODEL PARAMETERS</span>
+        <button class="icon-toggle-btn" onclick="toggleRightSidebar()" title="Close Panel">
+          <i data-lucide="panel-right-close"></i>
+        </button>
+      </div>
+
+      <div class="right-panel-body">
+        <!-- Model Selection -->
+        <div class="param-group">
+          <label class="param-label">Model Selection</label>
+          <select id="modelSelectControl" class="param-select">
+            <option value="gemini-2.5-pro">Google Gemini 2.5 Pro (36 Models API)</option>
+            <option value="composer-2.5">Cursor Composer 2.5 (Key: Pp)</option>
+            <option value="claude-3.5-sonnet">Claude 3.5 Sonnet</option>
+            <option value="grok-4.5">Cursor Grok 4.5</option>
+          </select>
+        </div>
+
+        <!-- Temperature Slider -->
+        <div class="param-group">
+          <div class="param-label-row">
+            <label class="param-label">Temperature</label>
+            <span class="param-val-badge" id="tempValBadge">0.20</span>
+          </div>
+          <input type="range" id="tempSlider" class="param-range-slider" min="0.0" max="1.0" step="0.05" value="0.20" oninput="updateTemperatureVal(this.value)" />
+          <div class="slider-ticks">
+            <span>0.0 Precise</span>
+            <span>1.0 Creative</span>
+          </div>
+        </div>
+
+        <!-- Custom System Instructions -->
+        <div class="param-group">
+          <label class="param-label">System Instructions</label>
+          <textarea class="param-textarea" rows="4" placeholder="Enter custom system instructions for the model...">// Directives:
+- Enforce Monaco monochrome white SaaS style
+- Use defensive null safety and clean Kotlin/TS types
+- Never generate incomplete stubs</textarea>
+        </div>
+
+        <!-- Context Toggles -->
+        <div class="param-group">
+          <label class="param-label">Execution Options</label>
+          <div class="toggle-row">
+            <span>Include @codebase depth</span>
+            <input type="checkbox" checked class="mono-checkbox" />
+          </div>
+          <div class="toggle-row">
+            <span>Run Bugbot review pre-commit</span>
+            <input type="checkbox" checked class="mono-checkbox" />
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
